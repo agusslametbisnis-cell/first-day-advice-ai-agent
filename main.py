@@ -12,6 +12,12 @@ ENTRY = (
 )
 
 def main():
+    # Bounty gate: the entry must be 1-140 chars of non-blank UTF-8 text.
+    # Fail loudly here instead of submitting an invalid entry.
+    assert 1 <= len(ENTRY) <= 140, (
+        f"entry is {len(ENTRY)} chars, gate is 1-140"
+    )
+    assert ENTRY.strip(), "entry must not be blank"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
